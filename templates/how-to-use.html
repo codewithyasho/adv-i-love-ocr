@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>How to Use — iLoveOCR</title>
+  <meta
+    name="description"
+    content="Step-by-step guide to extracting text, tables, QR codes, bounding-box fields, and exporting free Word, Excel, PowerPoint, and Searchable PDFs."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="{{ url_for('static', path='css/styles.css') }}" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="/" class="brand" aria-label="iLoveOCR Home">
+        <span class="brand-text">I</span>
+        <span class="brand-heart" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+          </svg>
+        </span>
+        <span class="brand-text">OCR</span>
+        <span class="engine-pill">obliq-ocr v{{ obliq_version }}</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="/" class="nav-link">OCR Workspace</a>
+        <a href="/how-to-use" class="nav-link nav-link-active">How to Use</a>
+        <a href="/docs" target="_blank" rel="noopener noreferrer" class="nav-link">API Docs</a>
+      </nav>
+
+      <div class="nav-actions">
+        <span class="free-badge">100% Free</span>
+        <a href="/" class="btn btn-primary btn-sm">Start OCR</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-shell">
+    <section class="hero-section guide-hero">
+      <div class="container hero-container">
+        <h1 class="hero-title">How to Use iLoveOCR</h1>
+        <p class="hero-subtitle">
+          Extract text, tables, and structured fields in seconds — completely free, no sign-up required.
+        </p>
+        <div class="guide-cta-row">
+          <a href="/" class="btn btn-primary btn-sm">Open OCR Tool</a>
+          <a href="/docs" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">REST API Docs</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-block">
+      <div class="container">
+        <div class="guide-steps-grid">
+          <article class="guide-card">
+            <div class="guide-step-badge">Step 1</div>
+            <h2>Upload One or More Files</h2>
+            <p class="guide-lead">
+              Drop any PDF or image (PNG, JPG, HEIC, WebP, TIFF, BMP, GIF) up to {{ max_upload_mb|int if max_upload_mb == max_upload_mb|int else max_upload_mb }} MB.
+            </p>
+            <ul class="guide-list">
+              <li><strong>Standard (Auto):</strong> Reads digital PDFs instantly and runs RapidOCR on scans.</li>
+              <li><strong>Handwriting Mode:</strong> Enhances faint ink &amp; low-contrast scans at higher DPI.</li>
+              <li><strong>Auto-Deskew:</strong> Straightens tilted phone photos before reading.</li>
+              <li><strong>Batch &amp; Merge:</strong> Select multiple files at once to combine them into one output.</li>
+            </ul>
+          </article>
+
+          <article class="guide-card">
+            <div class="guide-step-badge">Step 2</div>
+            <h2>Copy or Export Any Format</h2>
+            <p class="guide-lead">
+              Review the combined or page-by-page text, then export in one click — all formats unlocked free.
+            </p>
+            <ul class="guide-list">
+              <li><strong>Searchable PDF:</strong> Keeps the scan look with selectable text underneath.</li>
+              <li><strong>Word &amp; PowerPoint:</strong> Editable <code>.docx</code> documents &amp; <code>.pptx</code> slides.</li>
+              <li><strong>Excel &amp; Tables Only:</strong> Turns detected columns into clean <code>.xlsx</code> sheets.</li>
+              <li><strong>Dev &amp; Ebook:</strong> Download <code>.txt</code>, <code>.json</code>, <code>.md</code>, <code>.html</code>, <code>.csv</code>, or <code>.epub</code>.</li>
+            </ul>
+          </article>
+
+          <article class="guide-card">
+            <div class="guide-step-badge">Step 3</div>
+            <h2>Scrape or Redact Fields</h2>
+            <p class="guide-lead">
+              Use the visual canvas below the text to grab exact values or hide sensitive details.
+            </p>
+            <ul class="guide-list">
+              <li><strong>Auto-Detect:</strong> One click finds Invoice No, Date, GSTIN, Totals, Emails &amp; QR codes.</li>
+              <li><strong>Draw Boxes:</strong> Pick a field name (or preset chip) and drag directly on the page.</li>
+              <li><strong>Reusable Templates:</strong> Click <em>Save Template</em> once, then <em>Apply Template</em> on future files.</li>
+              <li><strong>Redact .PDF:</strong> Permanently blacks out your boxes &amp; detected PII with no hidden text.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-block guide-tips-section">
+      <div class="container">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="section-title">Quick Tips</h2>
+              <p class="section-desc">Handy shortcuts for desktop and mobile.</p>
+            </div>
+          </div>
+          <div class="card-body guide-tips-grid">
+            <div class="tip-item">
+              <h3>On Mobile Phones</h3>
+              <p>Tap <strong>Select File</strong> to upload from your camera or gallery, then drag with one finger on the canvas to draw field boxes.</p>
+            </div>
+            <div class="tip-item">
+              <h3>Inspect Green &amp; Purple Boxes</h3>
+              <p>Switch to <strong>Inspect Boxes</strong> and tap any green OCR box or purple <code>QR</code> box to read its value and add it as a field.</p>
+            </div>
+            <div class="tip-item">
+              <h3>100% Private &amp; Stateless</h3>
+              <p>Files are processed in memory/temp and cleaned up right away — no accounts, credits, or database storage.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>
+        <strong>iLoveOCR</strong> &mdash; Powered by
+        <a href="https://pypi.org/project/obliq-ocr/" target="_blank" rel="noopener noreferrer" class="inline-link">obliq-ocr</a>
+        &bull; FastAPI
+      </p>
+      <p class="footer-note">
+        Free &bull; No login &bull;
+        <a href="/" class="inline-link">Back to OCR</a>
+        &bull;
+        <a href="https://github.com/codewithyasho/adv-i-love-ocr" target="_blank" rel="noopener noreferrer" class="inline-link">GitHub</a>
+      </p>
+    </div>
+  </footer>
+</body>
+</html>
